@@ -1,0 +1,16 @@
+name: replay-candidates
+on: [push, workflow_dispatch]
+permissions:
+  actions: read
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v3
+      - name: Replay and decrypt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOPIC: "ctfreplay1797784122"
+        run: python3 replay.py
